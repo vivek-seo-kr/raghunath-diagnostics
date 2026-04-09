@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raghunath Diagnostics | Leading Diagnostic Center in Kullu</title>
+    <meta name="description" content="Excellence in Ultrasound, Fetal Doppler, and Vascular imaging in Kullu. Open daily until 10 PM.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#2a9d8f',
+                            foreground: '#ffffff',
+                        },
+                        secondary: {
+                            DEFAULT: '#f4f4f4',
+                            foreground: '#333333',
+                        },
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    borderRadius: {
+                        '3xl': '1.5rem',
+                        '4xl': '2rem',
+                        '5xl': '2.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Alpine.js -->
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        [x-cloak] { display: none !important; }
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-900 antialiased bg-white" x-data="{ mobileMenuOpen: false }">
+
+    <!-- Top Bar -->
+    <div class="hidden border-b bg-[#2a9d8f] py-2 text-white md:block">
+        <div class="container mx-auto flex items-center justify-between px-4 text-xs font-medium">
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="phone" class="h-3.5 w-3.5"></i>
+                    <a href="tel:08091950108" class="hover:underline">080919 50108</a>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+                    <a href="mailto:info@raghunathdiagnostics.com" class="hover:underline">info@raghunathdiagnostics.com</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="map-pin" class="h-3.5 w-3.5"></i>
+                    <span>Dhalpur, Kullu, Himachal Pradesh</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i data-lucide="clock" class="h-3.5 w-3.5"></i>
+                    <span>8:00 AM - 10:00 PM</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 w-full border-b glass">
+        <div class="container mx-auto flex h-20 items-center justify-between px-4">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 md:h-12 md:w-12 items-center justify-center rounded-xl bg-[#2a9d8f] text-white shadow-lg shadow-[#2a9d8f]/20">
+                    <i data-lucide="activity" class="h-6 w-6 md:h-7 md:w-7"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-lg md:text-xl font-bold leading-none tracking-tight text-[#2a9d8f]">Raghunath</span>
+                    <span class="text-[10px] md:text-sm font-medium tracking-widest text-slate-500 uppercase">Diagnostics</span>
+                </div>
+            </div>
+            
+            <div class="hidden items-center gap-8 text-sm font-semibold lg:flex">
+                <a href="#services" class="relative transition-colors hover:text-[#2a9d8f]">Services</a>
+                <a href="#about" class="relative transition-colors hover:text-[#2a9d8f]">About</a>
+                <a href="#reviews" class="relative transition-colors hover:text-[#2a9d8f]">Reviews</a>
+                <a href="#faq" class="relative transition-colors hover:text-[#2a9d8f]">FAQ</a>
+                <a href="#contact" class="relative transition-colors hover:text-[#2a9d8f]">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="tel:08091950108" class="hidden sm:flex rounded-full bg-[#2a9d8f] px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-[#2a9d8f]/25 hover:bg-[#238276] transition-all">
+                    Book Appointment
+                </a>
+
+                <!-- Mobile Menu Trigger -->
+                <button @click="mobileMenuOpen = true" class="lg:hidden p-2 text-slate-600">
+                    <i data-lucide="menu" class="h-6 w-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div x-show="mobileMenuOpen" 
+             x-cloak
+             x-transition:enter="transition ease-out duration-300"
+             x-transition:enter-start="opacity-0 translate-x-full"
+             x-transition:enter-end="opacity-100 translate-x-0"
+             x-transition:leave="transition ease-in duration-200"
+             x-transition:leave-start="opacity-100 translate-x-0"
+             x-transition:leave-end="opacity-0 translate-x-full"
+             class="fixed inset-0 z-[60] bg-white lg:hidden">
+            <div class="flex flex-col h-full p-6">
+                <div class="flex items-center justify-between mb-10">
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="activity" class="h-6 w-6 text-[#2a9d8f]"></i>
+                        <span class="text-xl font-bold text-[#2a9d8f]">Raghunath Diagnostics</span>
+                    </div>
+                    <button @click="mobileMenuOpen = false" class="p-2 text-slate-600">
+                        <i data-lucide="x" class="h-6 w-6"></i>
+                    </button>
+                </div>
+                <div class="flex flex-col gap-6">
+                    <a @click="mobileMenuOpen = false" href="#services" class="text-xl font-bold hover:text-[#2a9d8f]">Services</a>
+                    <a @click="mobileMenuOpen = false" href="#about" class="text-xl font-bold hover:text-[#2a9d8f]">About</a>
+                    <a @click="mobileMenuOpen = false" href="#reviews" class="text-xl font-bold hover:text-[#2a9d8f]">Reviews</a>
+                    <a @click="mobileMenuOpen = false" href="#faq" class="text-xl font-bold hover:text-[#2a9d8f]">FAQ</a>
+                    <a @click="mobileMenuOpen = false" href="#contact" class="text-xl font-bold hover:text-[#2a9d8f]">Contact</a>
+                </div>
+                <div class="mt-auto pt-6 border-t flex flex-col gap-4">
+                    <div class="flex items-center gap-3 text-sm font-medium">
+                        <i data-lucide="phone" class="h-4 w-4 text-[#2a9d8f]"></i>
+                        <a href="tel:08091950108">080919 50108</a>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm font-medium">
+                        <i data-lucide="map-pin" class="h-4 w-4 text-[#2a9d8f]"></i>
+                        <span>Dhalpur, Kullu, HP</span>
+                    </div>
+                    <a href="tel:08091950108" class="w-full rounded-xl bg-[#2a9d8f] py-4 text-center font-bold text-white mt-4 shadow-lg shadow-[#2a9d8f]/20">
+                        Book Appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-white pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 -z-10 opacity-[0.03]" style="background-image: radial-gradient(#000 1px, transparent 1px); background-size: 20px 20px;"></div>
+        
+        <div class="container mx-auto px-4">
+            <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+                <div class="flex flex-col gap-8">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-[#2a9d8f]/10 px-4 py-1.5 text-sm font-bold text-[#2a9d8f] w-fit">
+                        <i data-lucide="star" class="h-4 w-4 fill-current"></i>
+                        <span>Trusted by 1,100+ Happy Patients</span>
+                    </div>
+                    
+                    <h1 class="text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl md:text-7xl">
+                        Your Health, <br />
+                        <span class="text-[#2a9d8f]">Our Speciality</span>
+                    </h1>
+                    
+                    <p class="text-base text-slate-600 md:text-xl leading-relaxed max-w-xl">
+                        Experience world-class diagnostic care at Raghunath Diagnostics. 
+                        Specializing in advanced Ultrasound, Fetal Doppler, and Vascular imaging 
+                        with the latest modern equipment.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#contact" class="flex h-14 items-center justify-center rounded-xl bg-[#2a9d8f] px-8 text-lg font-bold text-white shadow-lg shadow-[#2a9d8f]/20 hover:bg-[#238276] transition-all w-full sm:w-auto">
+                            Book Free Consultation
+                            <i data-lucide="chevron-right" class="ml-2 h-5 w-5"></i>
+                        </a>
+                        <a href="#services" class="flex h-14 items-center justify-center rounded-xl border-2 border-slate-200 px-8 text-lg font-bold text-slate-900 hover:bg-slate-50 transition-all w-full sm:w-auto">
+                            Our Services
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-8">
+                        <div class="flex flex-row sm:flex-col items-center sm:items-start gap-4 sm:gap-1 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <i data-lucide="users" class="h-6 w-6 text-[#2a9d8f] sm:mb-2"></i>
+                            <div>
+                                <p class="text-xl font-bold leading-none">1,100+</p>
+                                <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mt-1 sm:mt-0">Patients</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-row sm:flex-col items-center sm:items-start gap-4 sm:gap-1 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <i data-lucide="clock" class="h-6 w-6 text-[#2a9d8f] sm:mb-2"></i>
+                            <div>
+                                <p class="text-xl font-bold leading-none">15+ Yrs</p>
+                                <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mt-1 sm:mt-0">Experience</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-row sm:flex-col items-center sm:items-start gap-4 sm:gap-1 p-4 rounded-2xl bg-slate-50 border border-slate-100">
+                            <i data-lucide="activity" class="h-6 w-6 text-[#2a9d8f] sm:mb-2"></i>
+                            <div>
+                                <p class="text-xl font-bold leading-none">Modern</p>
+                                <p class="text-xs text-slate-500 uppercase tracking-wider font-semibold mt-1 sm:mt-0">Equipment</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="relative aspect-[4/5] overflow-hidden rounded-[2.5rem] shadow-2xl border-8 border-white">
+                        <img 
+                            src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerd6qM8mv_czaqVyUk7DO2oY7-Wbj47n7PEthyz7thLd8FDFNaC5k0CpuhViihUm1FWZC7_0722m6pzcciHHuaEY1-YI2Kiq6KZ9l6Pt0Ghp2H0xKMmq5fAWzQvNpPIFvsRQJmSFw=s1360-w1360-h1020-rw"
+                            alt="Raghunath Diagnostics Facility"
+                            class="h-full w-full object-cover"
+                            referrerpolicy="no-referrer"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+                    </div>
+                    
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-6 md:right-0 bg-white p-6 rounded-3xl shadow-xl border flex items-center gap-4 max-w-[240px]">
+                        <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#2a9d8f] text-white shadow-lg shadow-[#2a9d8f]/30">
+                            <i data-lucide="star" class="h-8 w-8 fill-current"></i>
+                        </div>
+                        <div>
+                            <p class="text-2xl font-black leading-none">4.9</p>
+                            <p class="text-sm text-slate-500 font-medium">Google Rating</p>
+                            <p class="text-xs text-[#2a9d8f] font-bold">1,149 Reviews</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="bg-slate-50 py-24">
+        <div class="container mx-auto px-4">
+            <div class="mb-16 text-center">
+                <span class="text-sm font-bold uppercase tracking-widest text-[#2a9d8f]">Our Specialities</span>
+                <h2 class="mt-2 text-3xl font-bold lg:text-5xl tracking-tight text-slate-900">Comprehensive Diagnostic Care</h2>
+                <p class="mx-auto mt-4 max-w-2xl text-slate-600">
+                    We provide a wide range of specialized ultrasound and diagnostic services 
+                    using state-of-the-art technology for accurate medical evaluations.
+                </p>
+            </div>
+
+            <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Service 1 -->
+                <div class="group h-full rounded-3xl bg-white p-8 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col">
+                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 group-hover:scale-110 group-hover:rotate-3 transition-all">
+                        <i data-lucide="baby" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Obstetric Ultrasound</h3>
+                    <p class="text-slate-600 mb-6 flex-grow">Comprehensive pregnancy monitoring, including early pregnancy scans, anomaly scans, and growth monitoring.</p>
+                    <a href="#contact" class="inline-flex items-center text-sm font-bold text-[#2a9d8f] hover:gap-2 transition-all">
+                        Learn More <i data-lucide="chevron-right" class="ml-1 h-4 w-4"></i>
+                    </a>
+                </div>
+                <!-- Service 2 -->
+                <div class="group h-full rounded-3xl bg-white p-8 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col">
+                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal-50 text-teal-600 group-hover:scale-110 group-hover:rotate-3 transition-all">
+                        <i data-lucide="activity" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Fetal Doppler</h3>
+                    <p class="text-slate-600 mb-6 flex-grow">Advanced blood flow studies to monitor the health and well-being of the fetus during pregnancy.</p>
+                    <a href="#contact" class="inline-flex items-center text-sm font-bold text-[#2a9d8f] hover:gap-2 transition-all">
+                        Learn More <i data-lucide="chevron-right" class="ml-1 h-4 w-4"></i>
+                    </a>
+                </div>
+                <!-- Service 3 -->
+                <div class="group h-full rounded-3xl bg-white p-8 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col">
+                    <div class="mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 group-hover:scale-110 group-hover:rotate-3 transition-all">
+                        <i data-lucide="heart-pulse" class="h-7 w-7"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Vascular Studies</h3>
+                    <p class="text-slate-600 mb-6 flex-grow">Specialized Doppler imaging for arteries and veins to detect blockages, clots, and other vascular conditions.</p>
+                    <a href="#contact" class="inline-flex items-center text-sm font-bold text-[#2a9d8f] hover:gap-2 transition-all">
+                        Learn More <i data-lucide="chevron-right" class="ml-1 h-4 w-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sunday Special -->
+    <section class="py-12 bg-[#2a9d8f] text-white overflow-hidden relative">
+        <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-64 h-64 rounded-full bg-white/10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-64 h-64 rounded-full bg-white/10 blur-3xl"></div>
+
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
+                    <div class="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-white/20 backdrop-blur-md border border-white/30 shadow-xl">
+                        <i data-lucide="gift" class="h-10 w-10 text-white"></i>
+                    </div>
+                    <div>
+                        <div class="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-widest mb-2">
+                            <i data-lucide="calendar" class="h-3 w-3"></i>
+                            Sunday Special
+                        </div>
+                        <h2 class="text-3xl font-bold tracking-tight md:text-4xl">Free Consultation for All</h2>
+                        <p class="text-white/80 mt-2 max-w-xl">
+                            Join us every Sunday for a complimentary diagnostic checkup and consultation. 
+                            We are open on Sundays and holidays to serve you better.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="flex shrink-0 w-full md:w-auto">
+                    <a href="tel:08091950108" class="flex h-14 items-center justify-center rounded-2xl bg-white px-8 font-bold text-[#2a9d8f] shadow-xl w-full sm:w-auto hover:bg-slate-50 transition-all">
+                        <i data-lucide="phone" class="mr-2 h-5 w-5"></i>
+                        Call to Book Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24">
+        <div class="container mx-auto px-4">
+            <div class="grid gap-12 lg:grid-cols-2 items-center">
+                <div class="relative max-w-2xl mx-auto lg:mx-0">
+                    <div class="absolute -top-4 -left-4 h-full w-full rounded-3xl border-2 border-[#2a9d8f]/20"></div>
+                    <img 
+                        src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwepcG56mIndQiczVFrWu__OziFSJFECIxA-31D0_PiHIH_EFOEucXKtuK2XHTH1Q1hU-mR6Wtin9pSczfzz6DAA1ZQWaGpqLAli2HP7JcjvcsN9Od_yDP8Iow-0Kq2W8iLmbkEyt=s1360-w1360-h1020-rw"
+                        alt="Our Facility"
+                        class="relative rounded-3xl object-cover shadow-xl aspect-[4/3] w-full"
+                        referrerpolicy="no-referrer"
+                    />
+                </div>
+
+                <div class="flex flex-col gap-6 text-center lg:text-left">
+                    <span class="text-sm font-bold uppercase tracking-widest text-[#2a9d8f]">About Raghunath Diagnostics</span>
+                    <h2 class="text-3xl font-bold lg:text-5xl tracking-tight text-slate-900">
+                        A New Standard of <span class="text-[#2a9d8f] italic">Excellence</span>
+                    </h2>
+                    <p class="text-base md:text-lg text-slate-600 leading-relaxed">
+                        Our dedicated team of experienced professionals is committed to providing accurate diagnoses, 
+                        compassionate care, and a comfortable experience for every patient. 
+                        At Raghunath Diagnostic, we believe that every patient deserves the highest quality of medical imaging.
+                    </p>
+
+                    <div class="grid gap-4 sm:grid-cols-2 text-left">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="h-5 w-5 text-[#2a9d8f]"></i>
+                            <span class="font-medium">Experienced Radiologists</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="h-5 w-5 text-[#2a9d8f]"></i>
+                            <span class="font-medium">Accurate Diagnoses</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="h-5 w-5 text-[#2a9d8f]"></i>
+                            <span class="font-medium">Compassionate Care</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle-2" class="h-5 w-5 text-[#2a9d8f]"></i>
+                            <span class="font-medium">Advanced Technology</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 rounded-2xl bg-[#2a9d8f]/5 p-8 border border-[#2a9d8f]/10 text-left">
+                        <p class="italic text-[#2a9d8f] font-medium">
+                            "Whether you require obstetric ultrasounds to monitor your pregnancy or specialized vascular studies, 
+                            our skilled radiologists are here to ensure you receive precise and comprehensive evaluations."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="bg-slate-50 py-24">
+        <div class="container mx-auto px-4">
+            <div class="mb-16 text-center">
+                <span class="text-sm font-bold uppercase tracking-widest text-[#2a9d8f]">Patient Stories</span>
+                <h2 class="mt-2 text-3xl font-bold lg:text-5xl tracking-tight text-slate-900">What Our Patients Say</h2>
+                <div class="mt-4 flex items-center justify-center gap-4">
+                    <div class="flex items-center gap-1 text-yellow-500">
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                        <i data-lucide="star" class="h-5 w-5 fill-current"></i>
+                    </div>
+                    <span class="font-bold text-lg">5.0 Google Rating</span>
+                    <span class="text-slate-500">| 1,149+ Happy Reviews</span>
+                </div>
+            </div>
+
+            <div class="grid gap-8 md:grid-cols-3">
+                <!-- Review 1 -->
+                <div class="relative h-full rounded-3xl bg-white p-8 shadow-sm overflow-hidden flex flex-col">
+                    <div class="absolute top-6 left-8 text-[#2a9d8f]/10">
+                        <i data-lucide="quote" class="h-12 w-12"></i>
+                    </div>
+                    <p class="relative z-10 mb-8 text-xl font-medium leading-relaxed italic text-slate-800">
+                        "The staff is very professional and the reports were delivered very quickly. Highly recommended for ultrasound in Kullu."
+                    </p>
+                    <div class="mt-auto flex items-center gap-4 border-t pt-6">
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#2a9d8f]/10 font-bold text-[#2a9d8f] text-lg">A</div>
+                        <div>
+                            <p class="font-bold text-lg">Amit Sharma</p>
+                            <p class="text-sm text-slate-500">2 months ago</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="relative h-full rounded-3xl bg-white p-8 shadow-sm overflow-hidden flex flex-col">
+                    <div class="absolute top-6 left-8 text-[#2a9d8f]/10">
+                        <i data-lucide="quote" class="h-12 w-12"></i>
+                    </div>
+                    <p class="relative z-10 mb-8 text-xl font-medium leading-relaxed italic text-slate-800">
+                        "Best diagnostic center in Kullu. Very clean facility and the doctors are very helpful and explain everything clearly."
+                    </p>
+                    <div class="mt-auto flex items-center gap-4 border-t pt-6">
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#2a9d8f]/10 font-bold text-[#2a9d8f] text-lg">P</div>
+                        <div>
+                            <p class="font-bold text-lg">Priya Thakur</p>
+                            <p class="text-sm text-slate-500">1 month ago</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="relative h-full rounded-3xl bg-white p-8 shadow-sm overflow-hidden flex flex-col">
+                    <div class="absolute top-6 left-8 text-[#2a9d8f]/10">
+                        <i data-lucide="quote" class="h-12 w-12"></i>
+                    </div>
+                    <p class="relative z-10 mb-8 text-xl font-medium leading-relaxed italic text-slate-800">
+                        "I visited on a Sunday for the free consultation. It was a great experience. Very systematic and professional."
+                    </p>
+                    <div class="mt-auto flex items-center gap-4 border-t pt-6">
+                        <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#2a9d8f]/10 font-bold text-[#2a9d8f] text-lg">R</div>
+                        <div>
+                            <p class="font-bold text-lg">Rahul Verma</p>
+                            <p class="text-sm text-slate-500">3 weeks ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="https://share.google/u2UQGw56puXDqoOvK" target="_blank" rel="noreferrer" class="inline-flex h-12 items-center justify-center rounded-full border-2 border-[#2a9d8f] px-8 font-bold text-[#2a9d8f] hover:bg-[#2a9d8f] hover:text-white transition-all">
+                    View all 1,149 reviews on Google
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-24 bg-white" x-data="{ activeFaq: null }">
+        <div class="container mx-auto px-4">
+            <div class="mb-16 text-center">
+                <span class="text-sm font-bold uppercase tracking-widest text-[#2a9d8f]">Common Questions</span>
+                <h2 class="mt-2 text-3xl font-bold lg:text-5xl tracking-tight text-slate-900">Frequently Asked Questions</h2>
+                <p class="mx-auto mt-4 max-w-2xl text-slate-600">
+                    Find answers to common queries about our diagnostic services, preparation, and appointments.
+                </p>
+            </div>
+
+            <div class="mx-auto max-w-3xl space-y-4">
+                <!-- FAQ 1 -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-100">
+                    <button @click="activeFaq = activeFaq === 0 ? null : 0" class="w-full flex items-center justify-between p-6 text-left font-bold text-lg text-slate-900">
+                        <span>What types of ultrasound services do you offer?</span>
+                        <i data-lucide="chevron-down" class="h-5 w-5 transition-transform" :class="activeFaq === 0 ? 'rotate-180' : ''"></i>
+                    </button>
+                    <div x-show="activeFaq === 0" x-cloak class="px-6 pb-6 text-slate-600 leading-relaxed">
+                        We offer a comprehensive range of ultrasound services including obstetric (pregnancy monitoring), gynecological, abdominal, musculoskeletal, vascular imaging, and Fetal Doppler studies.
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-100">
+                    <button @click="activeFaq = activeFaq === 1 ? null : 1" class="w-full flex items-center justify-between p-6 text-left font-bold text-lg text-slate-900">
+                        <span>Do I need to book an appointment in advance?</span>
+                        <i data-lucide="chevron-down" class="h-5 w-5 transition-transform" :class="activeFaq === 1 ? 'rotate-180' : ''"></i>
+                    </button>
+                    <div x-show="activeFaq === 1" x-cloak class="px-6 pb-6 text-slate-600 leading-relaxed">
+                        While we do accept walk-ins depending on availability, we highly recommend booking an appointment in advance to ensure you are seen promptly. You can call us at 080919 50108 to schedule your visit.
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-100">
+                    <button @click="activeFaq = activeFaq === 2 ? null : 2" class="w-full flex items-center justify-between p-6 text-left font-bold text-lg text-slate-900">
+                        <span>How should I prepare for my ultrasound?</span>
+                        <i data-lucide="chevron-down" class="h-5 w-5 transition-transform" :class="activeFaq === 2 ? 'rotate-180' : ''"></i>
+                    </button>
+                    <div x-show="activeFaq === 2" x-cloak class="px-6 pb-6 text-slate-600 leading-relaxed">
+                        Preparation depends on the type of ultrasound. For abdominal scans, you may need to fast for 6-8 hours. For pelvic or obstetric scans, a full bladder is often required. Our staff will provide specific instructions when you book your appointment.
+                    </div>
+                </div>
+                <!-- FAQ 4 -->
+                <div class="bg-slate-50 rounded-2xl overflow-hidden border border-slate-100">
+                    <button @click="activeFaq = activeFaq === 3 ? null : 3" class="w-full flex items-center justify-between p-6 text-left font-bold text-lg text-slate-900">
+                        <span>Are you open on Sundays?</span>
+                        <i data-lucide="chevron-down" class="h-5 w-5 transition-transform" :class="activeFaq === 3 ? 'rotate-180' : ''"></i>
+                    </button>
+                    <div x-show="activeFaq === 3" x-cloak class="px-6 pb-6 text-slate-600 leading-relaxed">
+                        Yes, we are open daily, including Sundays and holidays, from 8:00 AM to 10:00 PM to accommodate our patients' needs.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-slate-50">
+        <div class="container mx-auto px-4">
+            <div class="mb-16 text-center">
+                <span class="text-sm font-bold uppercase tracking-widest text-[#2a9d8f]">Get In Touch</span>
+                <h2 class="mt-2 text-3xl font-bold lg:text-5xl tracking-tight text-slate-900">Visit Our Clinic in Kullu</h2>
+            </div>
+
+            <div class="grid gap-12 lg:grid-cols-2">
+                <div class="flex flex-col gap-8">
+                    <div class="grid gap-6 sm:grid-cols-2">
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2a9d8f] text-white mb-4 shadow-lg shadow-[#2a9d8f]/20">
+                                <i data-lucide="map-pin" class="h-6 w-6"></i>
+                            </div>
+                            <p class="font-bold text-xl mb-2">Address</p>
+                            <p class="text-slate-600">Near, College Gate, Dhalpur, Kullu, Himachal Pradesh 175101</p>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2a9d8f] text-white mb-4 shadow-lg shadow-[#2a9d8f]/20">
+                                <i data-lucide="phone" class="h-6 w-6"></i>
+                            </div>
+                            <p class="font-bold text-xl mb-2">Phone</p>
+                            <p class="text-slate-600">080919 50108</p>
+                            <a href="tel:08091950108" class="inline-block text-[#2a9d8f] font-bold mt-2 hover:underline">Call to Book Now</a>
+                        </div>
+
+                        <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 sm:col-span-2">
+                            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#2a9d8f] text-white mb-4 shadow-lg shadow-[#2a9d8f]/20">
+                                <i data-lucide="clock" class="h-6 w-6"></i>
+                            </div>
+                            <p class="font-bold text-xl mb-2">Hours</p>
+                            <p class="text-slate-600">Open Daily · Closes 10 PM</p>
+                            <p class="text-sm text-[#2a9d8f] font-bold mt-1">Open on Sundays & Holidays</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-3xl bg-[#2a9d8f]/5 p-8 border border-[#2a9d8f]/10">
+                        <h3 class="text-xl font-bold mb-4">Why Visit Us?</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            Our clinic is equipped with the latest modern equipment for all types of diagnostic treatments. 
+                            We take pride in providing a comfortable and professional environment for our patients in Kullu.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-6">
+                    <div class="h-full min-h-[400px] overflow-hidden rounded-[2.5rem] border-8 border-white shadow-2xl relative bg-slate-200">
+                        <div class="absolute inset-0 bg-slate-100 flex items-center justify-center">
+                            <div class="text-center p-8 relative z-10">
+                                <div class="flex h-20 w-20 items-center justify-center rounded-3xl bg-[#2a9d8f] text-white shadow-xl mx-auto mb-6 animate-bounce">
+                                    <i data-lucide="map-pin" class="h-10 w-10"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-2">Get Directions</h3>
+                                <p class="text-slate-500 mb-8">Find us easily using the map below.</p>
+                                <a href="https://share.google/u2UQGw56puXDqoOvK" target="_blank" rel="noreferrer" class="inline-flex h-14 items-center justify-center rounded-full bg-[#2a9d8f] px-10 font-bold text-white shadow-lg shadow-[#2a9d8f]/20 hover:bg-[#238276] transition-all">
+                                    Open in Google Maps
+                                </a>
+                            </div>
+                            <div class="absolute inset-0 opacity-10 grayscale" style="background-image: url('https://www.transparenttextures.com/patterns/cubes.png')"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t bg-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col items-center justify-between gap-8 md:flex-row">
+                <div class="flex items-center gap-2">
+                    <div class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2a9d8f] text-white">
+                        <i data-lucide="activity" class="h-5 w-5"></i>
+                    </div>
+                    <span class="text-lg font-bold tracking-tight text-[#2a9d8f]">Raghunath Diagnostics</span>
+                </div>
+                
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-slate-500 font-medium">
+                    <a href="#services" class="hover:text-[#2a9d8f] transition-colors">Services</a>
+                    <a href="#about" class="hover:text-[#2a9d8f] transition-colors">About</a>
+                    <a href="#reviews" class="hover:text-[#2a9d8f] transition-colors">Reviews</a>
+                    <a href="#faq" class="hover:text-[#2a9d8f] transition-colors">FAQ</a>
+                    <a href="#contact" class="hover:text-[#2a9d8f] transition-colors">Contact</a>
+                </div>
+
+                <p class="text-sm text-slate-500 text-center md:text-right">
+                    © <span id="year"></span> Raghunath Diagnostics. <br class="sm:hidden" /> All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+        
+        // Set current year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
